@@ -1,0 +1,114 @@
+.activeModifiers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.sidebarLabel {
+  width: 100%;
+  font-size: 0.7rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modCard {
+  background: linear-gradient(145deg, #1e1e3a, #2a1a3e);
+  border: 1px solid #7b4fc9;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.modArt {
+  width: 100%;
+  display: block;
+  height: 55px;
+  object-fit: cover;
+}
+
+.modName {
+  padding: 4px 6px 2px;
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #b388ff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modEffect {
+  padding: 0 8px 6px;
+  font-size: 0.65rem;
+  color: #2ecc71;
+  text-align: center;
+  font-weight: bold;
+}
+
+.modRemove {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: #999;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.modRemove:hover {
+  color: #e74c3c;
+}
+
+.modTarget {
+  padding: 2px 6px 6px;
+}
+
+.modTarget select {
+  width: 100%;
+  padding: 3px 4px;
+  border: 1px solid #7b4fc9;
+  border-radius: 4px;
+  background: #16213e;
+  color: #e0e0e0;
+  font-size: 0.6rem;
+  cursor: pointer;
+}
+
+.modTarget select:focus {
+  outline: none;
+  border-color: #b388ff;
+}
+
+.modGranted {
+  padding: 0 6px 4px;
+  font-size: 0.55rem;
+  color: #888;
+  text-align: center;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .activeModifiers {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .modCard {
+    width: 140px;
+  }
+}

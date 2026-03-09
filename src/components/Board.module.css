@@ -1,0 +1,13 @@
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.emptyState {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-top: 60px;
+}

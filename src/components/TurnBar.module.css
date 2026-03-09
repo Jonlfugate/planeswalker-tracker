@@ -1,0 +1,78 @@
+.turnBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.turnBar button {
+  padding: 8px 20px;
+  border: 2px solid #c9a84c;
+  border-radius: 8px;
+  background: transparent;
+  color: #c9a84c;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.turnBar button:hover {
+  background: #c9a84c;
+  color: #1a1a2e;
+}
+
+.turnBar button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.turnBar button:disabled:hover {
+  background: transparent;
+  color: #c9a84c;
+}
+
+.proliferate {
+  border-color: #2ecc71 !important;
+  color: #2ecc71 !important;
+}
+
+.proliferate:hover {
+  background: #2ecc71 !important;
+  color: #1a1a2e !important;
+}
+
+.undo {
+  border-color: #888 !important;
+  color: #888 !important;
+}
+
+.undo:hover:not(:disabled) {
+  background: #888 !important;
+  color: #1a1a2e !important;
+}
+
+.newGame {
+  border-color: #e74c3c !important;
+  color: #e74c3c !important;
+  font-size: 0.75rem !important;
+  padding: 6px 14px !important;
+}
+
+.newGame:hover {
+  background: #e74c3c !important;
+  color: #fff !important;
+}
+
+.confirm {
+  background: #e74c3c !important;
+  color: #fff !important;
+  animation: pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}

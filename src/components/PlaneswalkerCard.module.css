@@ -1,0 +1,282 @@
+/* --- Card Enter Animation --- */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.enter {
+  animation: cardEnter 0.3s ease-out;
+}
+
+.pwCard {
+  background: linear-gradient(145deg, #16213e, #0f3460);
+  border: 2px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  width: 300px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  cursor: grab;
+}
+
+.pwCard:active {
+  cursor: grabbing;
+}
+
+.pwCard:hover {
+  border-color: #c9a84c;
+}
+
+.name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #c9a84c;
+  margin-bottom: 15px;
+  word-break: break-word;
+  position: relative;
+  cursor: help;
+}
+
+/* --- Tooltip --- */
+.tooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0a0a1a;
+  border: 1px solid #c9a84c;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.7rem;
+  color: #e0e0e0;
+  text-align: left;
+  white-space: normal;
+  width: 280px;
+  z-index: 15;
+  font-weight: normal;
+  line-height: 1.5;
+  cursor: default;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip div {
+  padding: 2px 0;
+  border-bottom: 1px solid #222;
+}
+
+.tooltip div:last-child {
+  border-bottom: none;
+}
+
+/* --- Card Art --- */
+.artSection {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a1a;
+}
+
+.artImg {
+  width: 100%;
+  display: block;
+  filter: brightness(0.5);
+  transition: filter 0.2s;
+}
+
+.pwCard:hover .artImg {
+  filter: brightness(0.65);
+}
+
+.noArt {
+  height: 100px;
+}
+
+.loyalty {
+  position: absolute;
+  z-index: 1;
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 2px 4px rgba(0, 0, 0, 0.8);
+  transition: transform 0.15s;
+}
+
+.zero {
+  color: #e74c3c;
+}
+
+/* --- Loyalty Delta Animation --- */
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+.loyaltyDelta {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  font-weight: bold;
+  animation: floatUp 0.8s ease-out forwards;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.deltaUp {
+  color: #2ecc71;
+}
+
+.deltaDown {
+  color: #e74c3c;
+}
+
+/* --- Loyalty Controls --- */
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.controls button {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #e8c84e;
+  border-radius: 50%;
+  background: #1a1a2e;
+  color: #e8c84e;
+  font-size: 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.controls button:hover {
+  border-color: #c9a84c;
+  color: #c9a84c;
+}
+
+.minus:hover {
+  border-color: #e74c3c !important;
+  color: #e74c3c !important;
+}
+
+/* --- Ability Buttons --- */
+.abilities {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 15px;
+  border-top: 1px solid #333;
+  padding-top: 12px;
+}
+
+/* --- Card Remove Button --- */
+.removeBtn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 2;
+}
+
+.removeBtn:hover {
+  color: #e74c3c;
+}
+
+/* --- Dead State --- */
+.dead {
+  border-color: #555;
+  opacity: 0.7;
+  background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+}
+
+.dead .name {
+  color: #777;
+  text-decoration: line-through;
+}
+
+.dead .artImg {
+  filter: brightness(0.2) grayscale(1);
+}
+
+.graveyard {
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+  color: #e74c3c;
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.skull {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* --- Used State --- */
+.usedBadge {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.usesBadge {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: #c9a84c;
+  color: #1a1a2e;
+  font-size: 0.6rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .pwCard {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .tooltip {
+    width: 240px;
+    font-size: 0.65rem;
+  }
+}

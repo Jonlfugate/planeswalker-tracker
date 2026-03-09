@@ -1,0 +1,17 @@
+/* --- Main Layout --- */
+.main-area {
+  display: flex;
+  gap: 10px;
+}
+
+.main-area > *:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+  .main-area {
+    flex-direction: column;
+  }
+}

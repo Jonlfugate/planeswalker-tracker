@@ -1,0 +1,32 @@
+.topBar {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.topBar > *:first-child {
+  flex: 1;
+}
+
+.topBar > *:last-child {
+  width: 220px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .topBar {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .topBar > *:first-child,
+  .topBar > *:last-child {
+    width: 100%;
+    flex: unset;
+    margin-left: 0;
+  }
+}

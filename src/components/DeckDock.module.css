@@ -1,0 +1,178 @@
+.deckDock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #12122a;
+  border-top: 2px solid #333;
+  z-index: 20;
+  transition: transform 0.3s;
+}
+
+.collapsed {
+  transform: translateY(calc(100% - 36px));
+}
+
+.dockToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 15px;
+  cursor: pointer;
+  user-select: none;
+  background: #1a1a2e;
+  border-bottom: 1px solid #333;
+}
+
+.dockTitle {
+  font-size: 0.8rem;
+  color: #c9a84c;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dockArrow {
+  color: #888;
+  font-size: 0.9rem;
+  transition: transform 0.3s;
+}
+
+.collapsed .dockArrow {
+  transform: rotate(180deg);
+}
+
+.dockBody {
+  padding: 10px 15px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.dockImport {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+
+.dockImport textarea {
+  flex: 1;
+  height: 60px;
+  padding: 8px 10px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #16213e;
+  color: #e0e0e0;
+  font-size: 0.8rem;
+  font-family: 'Segoe UI', monospace;
+  resize: none;
+}
+
+.dockImport textarea:focus {
+  outline: none;
+  border-color: #c9a84c;
+}
+
+.dockImport button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #c9a84c;
+  color: #1a1a2e;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.dockImport button:hover {
+  background: #d4b65a;
+}
+
+.importStatus {
+  font-size: 0.75rem;
+  color: #888;
+  align-self: center;
+  white-space: nowrap;
+}
+
+.dockCards {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dockCard {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  background: #16213e;
+  border: 1px solid #333;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  max-width: 220px;
+}
+
+.dockCard:hover {
+  border-color: #c9a84c;
+}
+
+.pwType {
+  border-color: #c9a84c55;
+}
+
+.modType {
+  border-color: #7b4fc955;
+}
+
+.dockCardArt {
+  width: 36px;
+  height: 28px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.dockCardInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dockCardName {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dockCardType {
+  font-size: 0.6rem;
+  color: #888;
+}
+
+.pwType .dockCardType {
+  color: #c9a84c;
+}
+
+.modType .dockCardType {
+  color: #b388ff;
+}
+
+.dockSectionLabel {
+  font-size: 0.7rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 8px 0 5px;
+  width: 100%;
+}
+
+.dockSectionLabel:first-child {
+  margin-top: 0;
+}

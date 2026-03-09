@@ -1,0 +1,114 @@
+.searchGroup {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.searchGroup .searchLabel {
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  width: 100%;
+  margin-bottom: 2px;
+}
+
+.searchGroup input {
+  padding: 10px 14px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  background: #16213e;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.searchGroup input:focus {
+  outline: none;
+  border-color: #c9a84c;
+}
+
+.nameWrapper {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+}
+
+.nameWrapper input {
+  width: 100%;
+}
+
+.autocompleteList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 360px;
+  background: #16213e;
+  border: 2px solid #c9a84c;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.acItem {
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #222;
+}
+
+.acItem:last-child {
+  border-bottom: none;
+}
+
+.acItem:hover,
+.acItem.active {
+  background: #0f3460;
+}
+
+.acThumb {
+  width: 60px;
+  height: 44px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.acInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.acName {
+  color: #e0e0e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acLoyalty {
+  color: #c9a84c;
+  font-size: 0.8rem;
+}
+
+.acLoading {
+  padding: 10px 14px;
+  color: #666;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .autocompleteList {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .nameWrapper {
+    min-width: 0;
+  }
+}

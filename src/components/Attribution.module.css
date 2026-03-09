@@ -1,0 +1,16 @@
+.attribution {
+  text-align: center;
+  padding: 20px 10px 50px;
+  font-size: 0.65rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.attribution a {
+  color: #555;
+  text-decoration: none;
+}
+
+.attribution a:hover {
+  color: #888;
+}
